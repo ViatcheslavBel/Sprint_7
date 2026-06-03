@@ -64,7 +64,7 @@ public class CreatingCourierTest extends BaseTest{
     })
     @DisplayName("Нельзя создать курьера с незаполненными полями")
     @Description("Если одного из полей нет, запрос возвращает ошибку 400 и текст \"Недостаточно данных для создания учетной записи\" ")
-    public void  СannotСreateСourierWithEmptyFields(String login, String password){
+    public void  cannotСreateСourierWithEmptyFields(String login, String password){
         Courier courier = new Courier(login, password, "Courier");
 
         courierSteps.createCourier(courier)
@@ -72,5 +72,6 @@ public class CreatingCourierTest extends BaseTest{
                 .statusCode(400)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));
     }
+
 
 }

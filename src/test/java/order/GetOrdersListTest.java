@@ -5,7 +5,7 @@ import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.*;
 
 public class GetOrdersListTest extends BaseTest {
 
@@ -19,6 +19,6 @@ public class GetOrdersListTest extends BaseTest {
         orderSteps.getOrdersList()
                 .then()
                 .statusCode(200)
-                .body("orders", notNullValue());
+                .body("orders", not(empty()));
     }
 }

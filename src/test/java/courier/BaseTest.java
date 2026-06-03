@@ -3,6 +3,7 @@ package courier;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import io.qameta.allure.restassured.AllureRestAssured;
 
 public class BaseTest {
     protected CourierSteps courierSteps;
@@ -12,7 +13,8 @@ public class BaseTest {
     public void setUp() {
 
         RestAssured.baseURI = "https://qa-scooter.education-services.ru/";
-         courierSteps = new CourierSteps();
+        RestAssured.filters(new AllureRestAssured());
+        courierSteps = new CourierSteps();
     }
 
     @AfterEach
